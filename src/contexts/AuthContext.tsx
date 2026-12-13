@@ -27,9 +27,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const logout = () => {
     setUser(null);
   };
+
   const hasPermission = (permission: string) => {
     return user?.permissions?.includes(permission) || false;
   };
+
   return (
     <AuthContext.Provider
       value={{
