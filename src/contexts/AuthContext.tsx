@@ -1,11 +1,13 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 
 export interface User {
-  id: string;
   username: string;
+  id: string;
+  email?: string;
   password: string;
   role: string;
   permissions: string[];
+  displayName?: string;
 }
 
 interface AuthContextType {

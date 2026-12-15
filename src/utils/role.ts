@@ -1,7 +1,6 @@
 export const ROLE = {
   ADMIN: "admin",
   USER: "user",
-  GUEST: "guest",
 };
 
 export const PERMISSIONS = {
@@ -19,5 +18,4 @@ export const ROLE_PERMISSION: Record<string, string[]> = {
     PERMISSIONS.DELETE_USERS,
   ],
   [ROLE.USER]: [PERMISSIONS.VIEW_DASHBOARD],
-  [ROLE.GUEST]: [],
 };
