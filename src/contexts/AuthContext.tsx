@@ -1,28 +1,12 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-
-export interface User {
-  username: string;
-  id: string;
-  email?: string;
-  password: string;
-  role: string;
-  permissions: string[];
-  displayName?: string;
-}
-
-interface AuthContextType {
-  user: User | null;
-  login: (userData: User) => void;
-  logout: () => void;
-  hasPermission: (permission: string) => boolean;
-}
+import type { AuthContextType, AuthUser, UserRole } from "../types/auth.type";
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<AuthUser | null>(null);
 
-  const login = (userData: User) => {
+  const login = (userData: AuthUser) => {
     setUser(userData);
   };
 
@@ -30,8 +14,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setUser(null);
   };
 
-  const hasPermission = (permission: string) => {
-    return user?.permissions?.includes(permission) || false;
+  const hasPermission = (permission: string, role: UserRole) => {
+    return role === "ADMIN" ? true : false;
   };
 
   return (
