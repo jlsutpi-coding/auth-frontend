@@ -1,5 +1,9 @@
 import axios from "axios";
-import type { AuthUser, LoginPayload } from "../types/auth.type";
+import type {
+  AuthUser,
+  LoginPayload,
+  RegisterPayload,
+} from "../schemas/auth.schema";
 import type { ApiResponse } from "../types/api.type";
 
 const API_URL = "http://localhost:3000";
@@ -30,6 +34,33 @@ export const loginHandler = async (
     return {
       ok: false,
       msg: "Something went wrong",
+    };
+  }
+};
+
+// register
+export const registerHandler = async (
+  payload: RegisterPayload,
+): Promise<ApiResponse<undefined>> => {
+  const { confirmPassword, ...data } = payload;
+
+  try {
+    const res = await axios.post<ApiResponse<undefined>>(
+      `${API_URL}/api/auth/register`,
+      data,
+    );
+
+    return res.data;
+  } catch (error) {
+    if (axios.isAxiosError<ApiResponse>(error)) {
+      return {
+        ok: false,
+        msg: error.response?.data.msg ?? error.message,
+      };
+    }
+    return {
+      ok: false,
+      msg: "Something went wrong.",
     };
   }
 };

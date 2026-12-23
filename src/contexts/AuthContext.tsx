@@ -1,5 +1,9 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import type { AuthContextType, AuthUser, UserRole } from "../types/auth.type";
+import type {
+  AuthContextType,
+  AuthUser,
+  UserRole,
+} from "../schemas/auth.schema";
 
 const AuthContext = createContext<AuthContextType | null>(null);
 

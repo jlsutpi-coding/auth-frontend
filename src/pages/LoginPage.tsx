@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
-import { validateLogin } from "../validators/auth.validator";
+
 import { loginHandler } from "../api";
 import { useNavigate } from "react-router";
+import { validateLogin } from "../validators/auth.validator";
 
 const LoginPage = () => {
   const [identifier, setIdentifier] = useState("");
@@ -25,7 +26,7 @@ const LoginPage = () => {
 
     if (!result.success) {
       setError(result.errors.message);
-      return null;
+      return;
     }
 
     setLoading(true);
