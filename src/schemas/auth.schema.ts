@@ -47,7 +47,7 @@ export type AuthContextType = {
   user: AuthUser | null;
   login: (userData: AuthUser) => void;
   logout: () => void;
-  hasPermission: (permission: string, role: UserRole) => boolean;
+  isLoading: boolean;
 };
 
 export type AuthUser = z.infer<typeof authUserSchema>;
