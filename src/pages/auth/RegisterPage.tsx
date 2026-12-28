@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { validateRegister } from "../validators/auth.validator";
-import { registerHandler } from "../api";
 import { useNavigate } from "react-router";
+import { validateRegister } from "../../validators/auth.validator";
+import { registerHandler } from "../../api";
 
 const RegisterPage = () => {
   const [username, setUsername] = useState("");

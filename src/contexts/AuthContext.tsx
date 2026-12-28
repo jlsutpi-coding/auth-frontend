@@ -1,26 +1,46 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
-import type {
-  AuthContextType,
-  AuthUser,
-  UserRole,
-} from "../schemas/auth.schema";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
+import type { AuthContextType, AuthUser } from "../schemas/auth.schema";
+import { getAuthStatus } from "../api";
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<AuthUser | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const login = (userData: AuthUser) => {
-    setUser(userData);
-  };
+  useEffect(() => {
+    let active = true;
 
-  const logout = () => {
-    setUser(null);
-  };
+    const checkStatus = async () => {
+      try {
+        const res = await getAuthStatus();
+        if (!res.ok) {
+          return;
+        }
+        if (active) {
+          setUser(res.data);
+        }
+      } finally {
+        if (active) {
+          setIsLoading(false);
+        }
+      }
+    };
+    checkStatus();
+    return () => {
+      active = false;
+    };
+  }, []);
 
-  const hasPermission = (permission: string, role: UserRole) => {
-    return role === "ADMIN" ? true : false;
-  };
+  const login = (userData: AuthUser) => setUser(userData);
+
+  const logout = () => setUser(null);
 
   return (
     <AuthContext.Provider
@@ -28,7 +48,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         user,
         login,
         logout,
-        hasPermission,
+        isLoading,
       }}
     >
       {children}

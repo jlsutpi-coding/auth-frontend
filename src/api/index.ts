@@ -5,8 +5,11 @@ import type {
   RegisterPayload,
 } from "../schemas/auth.schema";
 import type { ApiResponse } from "../types/api.type";
+import { base64 } from "zod";
 
 const API_URL = "http://localhost:3000";
+
+axios.defaults.withCredentials = true;
 
 // login
 export const loginHandler = async (
@@ -16,9 +19,6 @@ export const loginHandler = async (
     const response = await axios.post<ApiResponse<AuthUser>>(
       `${API_URL}/api/auth/login`,
       payload,
-      {
-        withCredentials: true,
-      },
     );
     return response.data;
   } catch (error) {
@@ -61,6 +61,31 @@ export const registerHandler = async (
     return {
       ok: false,
       msg: "Something went wrong.",
+    };
+  }
+};
+
+// check auth status
+export const getAuthStatus = async (): Promise<ApiResponse<AuthUser>> => {
+  try {
+    const response = await axios.get<ApiResponse<AuthUser>>(
+      `${API_URL}/api/auth/status`,
+    );
+
+    return response.data;
+  } catch (error) {
+    if (
+      axios.isAxiosError<ApiResponse>(error) &&
+      error.response?.status === 401
+    ) {
+      return {
+        ok: false,
+        msg: "User is not authenticated.",
+      };
+    }
+    return {
+      ok: false,
+      msg: "Unstable to check the session.",
     };
   }
 };
