@@ -20,11 +20,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const checkStatus = async () => {
       try {
         const res = await getAuthStatus();
-        if (!res.ok) {
-          return;
-        }
+
         if (active) {
-          setUser(res.data);
+          setUser(res.ok ? res.data : null);
         }
       } finally {
         if (active) {

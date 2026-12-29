@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useAuth } from "../../contexts/AuthContext";
 
 import { loginHandler } from "../../api";
-import { useNavigate } from "react-router";
 import { validateLogin } from "../../validators/auth.validator";
 
 const LoginPage = () => {
@@ -12,8 +11,6 @@ const LoginPage = () => {
   const [loading, setLoading] = useState(false);
 
   const { login } = useAuth();
-
-  const navigate = useNavigate();
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -41,10 +38,6 @@ const LoginPage = () => {
       }
 
       login(response.data);
-
-      navigate(response.data.role === "ADMIN" ? "/admin" : "/dashboard", {
-        replace: true,
-      });
     } finally {
       setLoading(false);
     }

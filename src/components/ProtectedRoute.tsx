@@ -17,11 +17,9 @@ export const ProtectedRoute = ({ allowedRole }: ProtectedRouteProps) => {
     return <Navigate to={"/login"} replace />;
   }
 
-  // 3. Check if the user's role is in the allowRoles list
+  // 3. Logged in but wrong role
   if (allowedRole && !allowedRole.includes(user.role)) {
-    return (
-      <Navigate to={user.role === "ADMIN" ? "/admin" : "/dashboard"} replace />
-    );
+    return <Navigate to="/forbidden" replace />;
   }
 
   return <Outlet />;
