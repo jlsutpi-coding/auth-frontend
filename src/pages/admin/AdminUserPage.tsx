@@ -1,7 +1,5 @@
-import React from "react";
-
 const AdminUserPage = () => {
-  return <div></div>;
+  return <div>Admin user pages</div>;
 };
 
 export default AdminUserPage;

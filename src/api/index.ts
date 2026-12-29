@@ -5,7 +5,6 @@ import type {
   RegisterPayload,
 } from "../schemas/auth.schema";
 import type { ApiResponse } from "../types/api.type";
-import { base64 } from "zod";
 
 const API_URL = "http://localhost:3000";
 
