@@ -1,7 +1,10 @@
+import LogoutButton from "../../components/LogoutButton";
+
 const DashboardPage = () => {
   return (
-    <div>
-      <h1>Dashboard Page</h1>
+    <div className=" flex justify-between px-10 mt-10">
+      <div>Dashboard Page</div>
+      <LogoutButton />
     </div>
   );
 };

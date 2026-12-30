@@ -10,8 +10,8 @@ export const authUserSchema = z.object({
   email: z.email().optional(),
   role: z.enum(["ADMIN", "USER"]),
   displayName: z.string().optional(),
-  createdAt: z.date(),
-  updatedAt: z.date(),
+  createdAt: z.coerce.date(),
+  updatedAt: z.coerce.date(),
 });
 
 // Register payload

@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios, { isAxiosError } from "axios";
 import type {
   AuthUser,
   LoginPayload,
@@ -85,6 +85,26 @@ export const getAuthStatus = async (): Promise<ApiResponse<AuthUser>> => {
     return {
       ok: false,
       msg: "Unstable to check the session.",
+    };
+  }
+};
+
+// logout
+export const logoutHandler = async (): Promise<ApiResponse> => {
+  try {
+    const response = await axios.post(`${API_URL}/api/auth/logout`);
+    return response.data;
+  } catch (err) {
+    if (isAxiosError<ApiResponse>(err)) {
+      const errMessage = err.response?.data.msg ?? err.message;
+      return {
+        ok: false,
+        msg: errMessage,
+      };
+    }
+    return {
+      ok: false,
+      msg: "Something went wrong",
     };
   }
 };
