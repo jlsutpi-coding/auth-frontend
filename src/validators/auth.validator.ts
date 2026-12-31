@@ -13,7 +13,7 @@ export const validateLogin = (
   if (!result.success) {
     const errors: Record<string, string> = {};
     for (const err of result.error.issues) {
-      const key = err.path.join(".") ?? "form";
+      const key = err.path.join(".") || "form";
       if (!errors[key]) errors[key] = err.message;
     }
     return { success: false, errors };

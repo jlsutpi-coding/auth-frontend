@@ -38,8 +38,8 @@ export const registerPayloadSchema = z
 
 // Login payload
 export const loginPayloadSchema = z.object({
-  identifier: z.string(),
-  password: z.string(),
+  identifier: z.string().trim().min(1, "Username or Email is required."),
+  password: z.string().min(1, "Password is required."),
 });
 
 // Auth Context Type

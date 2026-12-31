@@ -7,14 +7,14 @@ import { validateLogin } from "../../validators/auth.validator";
 const LoginPage = () => {
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
 
   const { login } = useAuth();
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError("");
+    setErrors({});
 
     const result = validateLogin({
       identifier: identifier,
@@ -22,7 +22,7 @@ const LoginPage = () => {
     });
 
     if (!result.success) {
-      setError(result.errors.message);
+      setErrors(result.errors);
       return;
     }
 
@@ -33,7 +33,7 @@ const LoginPage = () => {
         password: result.data.password,
       });
       if (!response.ok) {
-        setError(response.msg);
+        setErrors({ form: response.msg });
         return;
       }
 
@@ -47,9 +47,9 @@ const LoginPage = () => {
     <div className="w-full max-w-md mx-auto mt-10 px-4">
       <h2 className="mb-6 text-2xl font-semibold">Login</h2>
 
-      {error && (
+      {errors.form && (
         <p className="mb-4 text-sm text-red-600" role="alert">
-          {error}
+          {errors.form}
         </p>
       )}
 
@@ -59,21 +59,33 @@ const LoginPage = () => {
           type="text"
           value={identifier}
           onChange={(e) => setIdentifier(e.target.value)}
-          required
           placeholder="Username or Email"
           className="border border-black w-full p-2"
         />
+        {errors.identifier ? (
+          <p role="alert" className="text-red-500">
+            {errors.identifier}
+          </p>
+        ) : (
+          ""
+        )}
 
         <input
           type="password"
           id="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          required
+          name="password"
           placeholder="Password"
           className="border border-black w-full p-2"
         />
-
+        {errors.password ? (
+          <p role="alert" className="text-red-500">
+            {errors.password}
+          </p>
+        ) : (
+          ""
+        )}
         <button
           type="submit"
           disabled={loading}
