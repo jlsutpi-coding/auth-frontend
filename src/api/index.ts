@@ -22,13 +22,10 @@ export const loginHandler = async (
     return response.data;
   } catch (error) {
     if (axios.isAxiosError<ApiResponse>(error)) {
-      const serverMessage = error.response?.data?.msg ?? error.message;
-      if (serverMessage) {
-        return {
-          ok: false,
-          msg: serverMessage,
-        };
-      }
+      return {
+        ok: false,
+        msg: error.response?.data.msg ?? error.message,
+      };
     }
     return {
       ok: false,
@@ -40,14 +37,16 @@ export const loginHandler = async (
 // register
 export const registerHandler = async (
   payload: RegisterPayload,
-): Promise<ApiResponse<undefined>> => {
-  const { confirmPassword, ...data } = payload;
+): Promise<ApiResponse> => {
+  const { username, email, displayName, password } = payload;
 
   try {
-    const res = await axios.post<ApiResponse<undefined>>(
-      `${API_URL}/api/auth/register`,
-      data,
-    );
+    const res = await axios.post<ApiResponse>(`${API_URL}/api/auth/register`, {
+      username,
+      email,
+      displayName,
+      password,
+    });
 
     return res.data;
   } catch (error) {
@@ -84,7 +83,7 @@ export const getAuthStatus = async (): Promise<ApiResponse<AuthUser>> => {
     }
     return {
       ok: false,
-      msg: "Unstable to check the session.",
+      msg: "Unable to check the session.",
     };
   }
 };
@@ -104,17 +103,8 @@ export const logoutHandler = async (): Promise<ApiResponse> => {
     }
     return {
       ok: false,
-      msg: "Something went wrong",
+      msg: "Something went wrong.",
     };
-  }
-};
-
-export const getUsers = async () => {
-  try {
-    const response = await axios.get(`${API_URL}/api/admin/users`);
-    return response.data;
-  } catch (err) {
-    console.error("Error in get Users", err);
   }
 };
 
