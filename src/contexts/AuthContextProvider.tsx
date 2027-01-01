@@ -1,16 +1,9 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
-import type { AuthContextType, AuthUser } from "../schemas/auth.schema";
+import { useEffect, useState, type ReactNode } from "react";
+import type { AuthUser } from "../schemas/auth.schema";
 import { getAuthStatus } from "../api";
+import { AuthContext } from "./AuthContext";
 
-const AuthContext = createContext<AuthContextType | null>(null);
-
-export const AuthProvider = ({ children }: { children: ReactNode }) => {
+const AuthContextProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -54,10 +47,4 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   );
 };
 
-export const useAuth = () => {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used in an AuthProvider.");
-  }
-  return context;
-};
+export default AuthContextProvider;
