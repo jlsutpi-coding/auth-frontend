@@ -29,7 +29,7 @@ export const loginHandler = async (
     }
     return {
       ok: false,
-      msg: "Something went wrong",
+      msg: "Something went wrong.",
     };
   }
 };

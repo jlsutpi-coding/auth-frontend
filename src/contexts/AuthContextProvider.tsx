@@ -18,14 +18,24 @@ const AuthContextProvider = ({ children }: { children: ReactNode }) => {
           setUser(res.ok ? res.data : null);
         }
       } finally {
-        if (active) {
-          setIsLoading(false);
-        }
+        if (active) setIsLoading(false);
       }
     };
-    checkStatus();
+
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) {
+        // If the page was restored from the bfcache, we need to re-check the auth status
+        setUser(null);
+        setIsLoading(true);
+        void checkStatus();
+      }
+    };
+    void checkStatus();
+    window.addEventListener("pageshow", onPageShow);
+
     return () => {
       active = false;
+      window.removeEventListener("pageshow", onPageShow);
     };
   }, []);
 
