@@ -43,10 +43,6 @@ const RegisterPage = () => {
     }
   };
 
-  const FieldError = ({ msg }: { msg?: string }) => {
-    return msg ? <p className="text-sm text-red-600">{msg} </p> : null;
-  };
-
   return (
     <div className="w-full max-w-md mx-auto mt-10 px-4">
       <h2 className="mb-6 text-2xl font-semibold">Register</h2>
@@ -57,63 +53,88 @@ const RegisterPage = () => {
         </p>
       )}
 
-      <form onSubmit={onSubmitHandler} className="flex flex-col gap-4">
+      <form
+        onSubmit={onSubmitHandler}
+        noValidate
+        className="flex flex-col gap-4"
+      >
         <input
           name="username"
           type="text"
           value={username}
+          autoComplete="username"
           onChange={(e) => setUsername(e.target.value)}
-          required
           placeholder="Username"
           className="border border-black w-full p-2"
         />
-        <FieldError msg={errors.username} />
+        {errors.username && (
+          <p className="text-sm text-red-600" role="alert">
+            {errors.username}
+          </p>
+        )}
         <input
           name="email"
           type="email"
+          autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          required
           placeholder="Email"
           className="border border-black w-full p-2"
         />
-        <FieldError msg={errors.email} />
+        {errors.email && (
+          <p className="text-sm text-red-600" role="alert">
+            {errors.email}
+          </p>
+        )}
         <input
           name="displayName"
           type="text"
+          autoComplete="name"
           value={displayName}
           onChange={(e) => setDisplayName(e.target.value)}
           placeholder="Display name"
           className="border border-black w-full p-2"
         />
-        <FieldError msg={errors.displayName} />
+        {errors.displayName && (
+          <p className="text-sm text-red-600" role="alert">
+            {errors.displayName}
+          </p>
+        )}
         <input
           name="password"
           type="password"
+          autoComplete="new-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          required
           placeholder="Password"
           className="border border-black w-full p-2"
         />
-        <FieldError msg={errors.password} />
+        {errors.password && (
+          <p className="text-sm text-red-600" role="alert">
+            {errors.password}
+          </p>
+        )}
 
         <input
           name="confirmPassword"
           type="password"
+          autoComplete="new-password"
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
-          required
           placeholder="ConfirmPassword"
           className="border border-black w-full p-2"
         />
-        <FieldError msg={errors.confirmPassword} />
+        {errors.confirmPassword && (
+          <p className="text-sm text-red-600" role="alert">
+            {errors.confirmPassword}
+          </p>
+        )}
         <button
           type="submit"
           disabled={loading}
           className="cursor-pointer hover:bg-red-600 disabled:opacity-50 bg-black text-white p-2.5 w-full"
         >
-          {loading ? "Signing in..." : "Submit"}
+          {loading ? "Registering..." : "Register"}
         </button>
       </form>
     </div>
