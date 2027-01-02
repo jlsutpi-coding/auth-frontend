@@ -57,41 +57,39 @@ const LoginPage = () => {
         <input
           name="identifier"
           type="text"
+          autoComplete="username"
           value={identifier}
           onChange={(e) => setIdentifier(e.target.value)}
           placeholder="Username or Email"
           className="border border-black w-full p-2"
         />
-        {errors.identifier ? (
-          <p role="alert" className="text-red-500">
+        {errors.identifier && (
+          <p className="text-sm text-red-600" role="alert">
             {errors.identifier}
           </p>
-        ) : (
-          ""
         )}
 
         <input
           type="password"
           id="password"
+          autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           name="password"
           placeholder="Password"
           className="border border-black w-full p-2"
         />
-        {errors.password ? (
-          <p role="alert" className="text-red-500">
+        {errors.password && (
+          <p className="text-sm text-red-600" role="alert">
             {errors.password}
           </p>
-        ) : (
-          ""
         )}
         <button
           type="submit"
           disabled={loading}
           className="cursor-pointer hover:bg-red-600 disabled:opacity-50 bg-black text-white p-2.5 w-full"
         >
-          {loading ? "Signing in..." : "Submit"}
+          {loading ? "Logging in..." : "Login"}
         </button>
       </form>
     </div>
