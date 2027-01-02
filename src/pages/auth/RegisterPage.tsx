@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { validateRegister } from "../../validators/auth.validator";
 import { registerHandler } from "../../api";
 
@@ -129,6 +129,9 @@ const RegisterPage = () => {
             {errors.confirmPassword}
           </p>
         )}
+        <Link to="/login" className="text-blue-500 hover:underline">
+          Already have an account? Login
+        </Link>
         <button
           type="submit"
           disabled={loading}
