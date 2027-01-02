@@ -3,6 +3,7 @@ import { useAuth } from "../../contexts/AuthContext";
 
 import { loginHandler } from "../../api";
 import { validateLogin } from "../../validators/auth.validator";
+import { Link } from "react-router";
 
 const LoginPage = () => {
   const [identifier, setIdentifier] = useState("");
@@ -84,6 +85,9 @@ const LoginPage = () => {
             {errors.password}
           </p>
         )}
+        <Link to="/register" className="text-blue-500 hover:underline">
+          Don't have an account? Register
+        </Link>
         <button
           type="submit"
           disabled={loading}
