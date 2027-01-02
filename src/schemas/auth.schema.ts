@@ -6,25 +6,31 @@ export type UserRole = z.infer<typeof userRoleSchema>;
 
 export const authUserSchema = z.object({
   id: z.string(),
-  username: usernameSchema,
-  email: z.email().optional(),
-  role: z.enum(["ADMIN", "USER"]),
-  displayName: z.string().optional(),
-  createdAt: z.coerce.date(),
-  updatedAt: z.coerce.date(),
+  username: z.string(),
+  email: z.email().nullable(),
+  role: userRoleSchema,
+  displayName: z.string().nullable(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
 });
 
 // Register payload
 export const registerPayloadSchema = z
   .object({
     username: usernameSchema,
+
     email: z.string().trim().toLowerCase().pipe(z.email("Invalid email.")),
-    displayName: z
-      .string()
-      .trim()
-      .min(4, "Display name must be at least 4 characters.")
-      .max(50, "Display name must be 50 characters or less.")
-      .optional(),
+
+    displayName: z.preprocess(
+      (val) => (typeof val === "string" && val.trim() === "" ? undefined : val),
+      z
+        .string()
+        .trim()
+        .min(4, "Display name must be at least 4 characters.")
+        .max(50, "Display name must be 50 characters or less.")
+        .optional(),
+    ),
+
     password: z
       .string()
       .min(8, "Password must be at least 8 characters.")
